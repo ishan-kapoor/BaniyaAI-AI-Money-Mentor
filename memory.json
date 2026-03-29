@@ -1,0 +1,14 @@
+{
+    "income": 60000,
+    "expenses": 50000,
+    "goal_amount": 200000,
+    "months": 10,
+    "savings": 10000,
+    "savings_rate": 16.67,
+    "emergency_fund_required": 300000,
+    "health_score": 60,
+    "required_saving": 20000.0,
+    "status": "not achievable",
+    "message": "Goal is NOT achievable. Reduce expenses or extend timeline.",
+    "ai_explanation": "\n        \u2022 Your financial position looks stable.\n\n        \u2022 You are saving a decent portion of your income.\n\n        \u2022 Try to slightly reduce unnecessary expenses.\n\n        \u2022 Focus on building an emergency fund and consistent savings.\n\n        \u2022 Consider extending your timeline if your goal feels tight.\n        "
+}
