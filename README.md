@@ -1,119 +1,52 @@
-# 💰 Baniya.AI – AI Money Mentor
+# 💰 Baniya.AI: AI Money Mentor
 
-> Financial clarity before financial decisions.
+A Streamlit app that helps young earners in India understand their finances: savings, a money health score, goal feasibility and a plain-language explanation from an LLM.
 
-Baniya.AI is a **GenAI-powered financial intelligence system** designed to help young earners understand, plan, and improve their finances using a **multi-agent architecture**.
+> Educational tool only. Not investment or financial advice.
 
----
+## Problem
+Many young professionals keep money idle, fear investing because nothing is explained clearly, and have no quick way to check whether a goal is realistic.
 
-## 🚀 Problem
+## How it works
+Five stages run in order and pass one data dictionary along:
 
-Millions of young professionals in India:
-- Don’t know how to manage money effectively  
-- Keep money idle in savings accounts  
-- Fear investing due to lack of clarity  
-- Miss out on compounding and long-term wealth  
+| Stage | Role |
+|---|---|
+| Intake | Collects income, expenses, goal amount and time horizon |
+| Profiling | Calculates savings, savings rate and a 0-100 money health score |
+| Planning | Works out the monthly saving the goal needs and the emergency fund |
+| Validation | Checks whether the goal is achievable and writes a status message |
+| Explanation | Sends the computed numbers to Google Gemini for a short plain-language explanation |
 
-Existing fintech platforms focus on **execution (investing)**, not **understanding**.
+Design choice: all numbers are computed in plain Python so they are predictable and testable. The LLM only explains the results. If the Gemini call fails, the app shows a clearly labelled general fallback message.
 
----
+## Tech stack
+Python, Streamlit, Google Gemini API (`google-genai`)
 
-## 💡 Solution
-
-Baniya.AI acts as a **financial intelligence layer** that:
-
-- Understands your financial situation  
-- Calculates savings, risk, and goals  
-- Validates feasibility  
-- Provides simple, actionable insights  
-
----
-
-## 🧠 Key Features
-
-- 🤖 **Multi-Agent Architecture**
-- 📊 **Financial Health Analysis**
-- 🎯 **Goal Feasibility Check**
-- 🧠 **Money Health Score (0–100)**
-- 🛡 **Emergency Fund Calculation**
-- 💬 **AI-Powered Financial Advice (Gemini)**
-- ⚡ **Fallback Logic for Reliability**
-- 🌐 **Interactive Streamlit UI**
-
----
-
-## 🏗️ System Architecture
-User Input
-↓
-Intake Agent
-↓
-Profiling Agent
-↓
-Planning Agent
-↓
-Validation Agent
-↓
-Explanation Agent
-↓
-Final Output
-
-### 🔹 Agents
-
-- **Intake Agent** → Collects structured financial data  
-- **Profiling Agent** → Calculates savings & health score  
-- **Planning Agent** → Builds goal strategy  
-- **Validation Agent** → Checks feasibility & risks  
-- **Explanation Agent** → Generates AI insights  
-
----
-
-## ⚙️ Tech Stack
-
-- Python  
-- Streamlit (UI)  
-- Google Gemini API (LLM)  
-- Modular Multi-Agent System  
-- JSON-based memory  
-
----
-
-## 📊 How It Works
-
-1. User inputs:
-   - Income  
-   - Expenses  
-   - Financial goal  
-   - Time horizon  
-
-2. System computes:
-   - Savings & savings rate  
-   - Required monthly savings  
-   - Emergency fund  
-   - Financial health score  
-
-3. AI explains:
-   - What is working  
-   - What needs improvement  
-   - What actions to take  
-
----
-
-## 🧪 Example Use Case
-
-**Input:**
-
-**Output:**
-- Savings: ₹20,000  
-- Savings Rate: 40%  
-- Goal: ✅ Achievable  
-- Health Score: High  
-- AI Advice: Actionable financial insights  
-
----
-
-## 📦 Installation
-
-```bash
+## Run locally
+```
 git clone https://github.com/ishan-kapoor/BaniyaAI-AI-Money-Mentor.git
 cd BaniyaAI-AI-Money-Mentor
 pip install -r requirements.txt
+cp .env.example .env      # then put your own key inside
+streamlit run app.py
+```
+
+`.env` needs:
+```
+GEMINI_API_KEY=your_key_here
+```
+
+## Example
+Input: income ₹50,000, expenses ₹30,000, goal ₹1,00,000 in 10 months
+Output: savings ₹20,000 (40% savings rate), goal achievable, health score shown out of 100, followed by an AI explanation.
+
+## Status and roadmap
+Version 1 is a prototype. Planned for version 2:
+- Unit tests for the financial calculations
+- A test set of sample profiles to evaluate the explanations
+- A "Learn" tab that answers questions from public investor-education material, with source citations (RAG)
+- Docker and automated tests on every push
+
+## Author
+Ishan Kapoor: [GitHub](https://github.com/ishan-kapoor) | [LinkedIn](https://linkedin.com/in/ishankpr)
