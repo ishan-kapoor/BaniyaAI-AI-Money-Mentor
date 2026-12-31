@@ -2,7 +2,7 @@
 
 A Streamlit app that helps young earners in India understand their finances: savings, a money health score, goal feasibility and a plain-language explanation from an LLM.
 
-Live demo: https://baniya.netlify.app/
+**Live demo:** https://baniya.netlify.app/
 
 > Educational tool only. Not investment or financial advice.
 
