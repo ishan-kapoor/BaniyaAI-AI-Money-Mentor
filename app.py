@@ -37,6 +37,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 st.title("💰 Baniya.AI – Money Mentor")
+st.caption("Educational tool only. Not investment or financial advice.")
 
 income = st.number_input("Monthly Income (₹)", value=50000)
 expenses = st.number_input("Monthly Expenses (₹)", value=30000)
@@ -44,14 +45,15 @@ goal_amount = st.number_input("Goal Amount (₹)", value=100000)
 months = st.number_input("Time (months)", value=10)
 
 if st.button("Analyze My Finances"):
+        if income <= 0 or goal_amount <= 0 or months < 1 or expenses < 0:
+        st.error("Please enter a positive income and goal amount, and at least 1 month.")
+        st.stop()
 
     data = intake_agent(income, expenses, goal_amount, months)
     data = profiling_agent(data)
     data = planning_agent(data)
     data = validation_agent(data)
     data = explanation_agent(data)
-
-    save_memory(data)
 
     st.subheader("📊 Financial Summary")
 
